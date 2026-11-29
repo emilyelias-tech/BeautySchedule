@@ -85,8 +85,38 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         <input type="email" name="email" id="email" placeholder="seu@email.com" required>
                     </div>
 
+                     <div class="campo">
+                        <label for="email">telefone</label>
+                        <input type="tel" name="telefone" id="telefone" placeholder="(11) 99999-9999" required>
+                    </div>
+
+                     <div class="campo">
+                        <label for="email">Cep</label>
+                        <input type="text" name="cep" id="cep" placeholder="00000-000" maxlength="9" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="nome">Rua</label>
+                        <input type="text" name="Rua" id="Rua" placeholder="Sua Rua" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="nome">Numero</label>
+                        <input type="number" name="numero" id="numero" placeholder="Numero da sua casa" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="nome">Numero</label>
+                        <input type="number" name="numero" id="numero" placeholder="Numero da sua casa" required>
+                    </div>
+
                     <div class="campo">
                         <label for="senha">Senha</label>
+                        <input type="password" name="senha" id="senha" placeholder="• • • • • •" required>
+                    </div>
+
+                    <div class="campo">
+                        <label for="senha">Confirmar senha</label>
                         <input type="password" name="senha" id="senha" placeholder="• • • • • •" required>
                     </div>
 

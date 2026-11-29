@@ -99,7 +99,7 @@ if (isset($_POST['cadastrar'])) {
                     <?php 
                     if (isset($procedimentosPorCategoria[$categoriaAtiva])):
                         foreach ($procedimentosPorCategoria[$categoriaAtiva] as $index => $proc):
-                            $imagem = !empty($proc['imagem']) ? $proc['imagem'] : 'img/procedimento-padrao.jpg';
+                            $imagem = !empty($proc['imagem']) ? $proc['imagem'] : 'imagens/procedimento-padrao.jpg';
                             $duracao = $proc['duracao_minutos'] ?? '50';
                             $preco = isset($proc['valor']) ? number_format($proc['valor'], 0, ',', '.') : (isset($proc['preco']) ? number_format($proc['preco'], 0, ',', '.') : '150');
                     ?>

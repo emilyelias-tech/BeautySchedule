@@ -4,10 +4,6 @@ DROP DATABASE IF EXISTS BeautySchedule;
 CREATE DATABASE BeautySchedule;
 USE BeautySchedule;
 
--- =============================================
--- 1. CLIENTES
--- =============================================
-
 CREATE TABLE clientes (
     id INT PRIMARY KEY AUTO_INCREMENT,
     nome VARCHAR(100) NOT NULL,
@@ -20,10 +16,6 @@ CREATE TABLE clientes (
     estado VARCHAR(2),
     data_cadastro DATETIME DEFAULT CURRENT_TIMESTAMP
 );
-
--- =============================================
--- 2. FUNCIONARIOS
--- =============================================
 
 CREATE TABLE funcionarios (
     id INT PRIMARY KEY AUTO_INCREMENT,
@@ -39,10 +31,6 @@ CREATE TABLE funcionarios (
     data_cadastro DATETIME DEFAULT CURRENT_TIMESTAMP
 );
 
--- =============================================
--- 3. PRODUTOS
--- =============================================
-
 CREATE TABLE produtos (
     id INT PRIMARY KEY AUTO_INCREMENT,
     nome VARCHAR(100) NOT NULL,
@@ -53,10 +41,6 @@ CREATE TABLE produtos (
     imagem VARCHAR(255) NULL
 );
 
--- =============================================
--- 4. PROCEDIMENTOS
--- =============================================
-
 CREATE TABLE procedimentos (
     id_procedimento INT PRIMARY KEY AUTO_INCREMENT,
     nome VARCHAR(100) NOT NULL,
@@ -66,10 +50,6 @@ CREATE TABLE procedimentos (
     duracao_minutos INT NOT NULL,
     imagem VARCHAR(255) NULL
 );
-
--- =============================================
--- 5. FUNCIONARIO_PROCEDIMENTOS
--- =============================================
 
 CREATE TABLE funcionario_procedimentos (
     id INT PRIMARY KEY AUTO_INCREMENT,
@@ -85,10 +65,6 @@ CREATE TABLE funcionario_procedimentos (
         REFERENCES procedimentos(id_procedimento)
 );
 
--- =============================================
--- 6. DISPONIBILIDADE_FUNCIONARIO
--- =============================================
-
 CREATE TABLE disponibilidade_funcionario (
     id INT PRIMARY KEY AUTO_INCREMENT,
     id_funcionario INT NOT NULL,
@@ -99,10 +75,6 @@ CREATE TABLE disponibilidade_funcionario (
     FOREIGN KEY (id_funcionario)
         REFERENCES funcionarios(id)
 );
-
--- =============================================
--- 7. BLOQUEIOS_AGENDA
--- =============================================
 
 CREATE TABLE bloqueios_agenda (
     id INT PRIMARY KEY AUTO_INCREMENT,
@@ -115,10 +87,6 @@ CREATE TABLE bloqueios_agenda (
     FOREIGN KEY (id_funcionario)
         REFERENCES funcionarios(id)
 );
-
--- =============================================
--- 8. AGENDAMENTOS
--- =============================================
 
 CREATE TABLE agendamentos (
     id_agendamento INT PRIMARY KEY AUTO_INCREMENT,
@@ -145,10 +113,6 @@ CREATE TABLE agendamentos (
         REFERENCES procedimentos(id_procedimento)
 );
 
--- =============================================
--- 9. FEEDBACK
--- =============================================
-
 CREATE TABLE feedback (
     id_feedback INT PRIMARY KEY AUTO_INCREMENT,
     id_agendamento INT NOT NULL UNIQUE,
@@ -159,8 +123,6 @@ CREATE TABLE feedback (
     FOREIGN KEY (id_agendamento)
         REFERENCES agendamentos(id_agendamento)
 );
-
--- 10. VENDAS
 
 CREATE TABLE vendas (
     id INT PRIMARY KEY AUTO_INCREMENT,
@@ -176,7 +138,6 @@ CREATE TABLE vendas (
         REFERENCES funcionarios(id)
 );
 
--- 11. ITENS_VENDA
 CREATE TABLE itens_venda (
     id INT PRIMARY KEY AUTO_INCREMENT,
     id_venda INT NOT NULL,
@@ -191,8 +152,6 @@ CREATE TABLE itens_venda (
         REFERENCES produtos(id)
 );
 
--- 12. CLIENTES
-
 INSERT INTO clientes
 (nome, telefone, email, senha, rua, nro, cep, estado)
 VALUES
@@ -202,7 +161,6 @@ VALUES
 ('Mariana Costa', '11954321098', 'mariana@gmail.com', '121314', 'Rua das Palmeiras', 45, '09040-400', 'SP'),
 ('Juliana Souza', '11943210987', 'juliana@gmail.com', '252627', 'Rua São Paulo', 300, '09050-500', 'SP');
 
--- 13. FUNCIONARIOS
 INSERT INTO funcionarios
 (nome, telefone, email, senha, cargo, rua, nro, cep, estado)
 VALUES
@@ -211,12 +169,8 @@ VALUES
 ('Patricia Alves', '11933334444', 'patricia@gmail.com', 'pat789', 'Esteticista', 'Rua C', 300, '09030-300', 'SP'),
 ('Rafael Mendes', '11944445555', 'rafael@gmail.com', 'raf101', 'Gerente', 'Rua D', 400, '09040-400', 'SP');
 
--- 14. PRODUTOS
--- DESCRICOES COMPLETAS
-
 INSERT INTO produtos
 (nome, materiais, preco, quantidade, descricao)
--- A coluna imagem fica NULL até você cadastrar os caminhos das fotos
 VALUES
 
 ('Shampoo Profissional', 'Produtos capilares', 35.90, 20,
@@ -481,36 +435,28 @@ Modo de aplicação:
 3. Espalhe com pincel, esponja ou dedos.
 4. Distribua uniformemente até obter o acabamento desejado.');
 
--- =============================================
--- 15. PROCEDIMENTOS
--- =============================================
-
 INSERT INTO procedimentos
 (nome, categoria, valor, descricao, duracao_minutos)
 VALUES
 
--- CABELO
 ('Corte de Cabelo', 'Cabelo', 50.00, 'Corte feminino ou masculino', 60),
 ('Escova', 'Cabelo', 40.00, 'Escova e modelagem dos cabelos', 45),
 ('Hidratação Capilar', 'Cabelo', 65.00, 'Tratamento de hidratação dos cabelos', 60),
 ('Coloração', 'Cabelo', 150.00, 'Coloração e renovação da cor dos cabelos', 120),
 ('Reconstrução Capilar', 'Cabelo', 100.00, 'Tratamento de reconstrução dos fios', 90),
 
--- UNHAS
 ('Manicure', 'Unhas', 30.00, 'Cuidados e esmaltação das unhas das mãos', 40),
 ('Pedicure', 'Unhas', 35.00, 'Cuidados e esmaltação das unhas dos pés', 50),
 ('Esmaltação em Gel', 'Unhas', 65.00, 'Esmaltação em gel nas unhas', 60),
 ('Alongamento de Unhas', 'Unhas', 150.00, 'Aplicação de alongamento de unhas', 120),
 ('Spa dos Pés', 'Unhas', 65.00, 'Cuidado e relaxamento para os pés', 60),
 
--- PELE
 ('Limpeza de Pele', 'Pele', 90.00, 'Limpeza facial profunda', 90),
 ('Peeling Facial', 'Pele', 120.00, 'Procedimento estético de peeling facial', 60),
 ('Hidratação Facial', 'Pele', 75.00, 'Hidratação e cuidado facial', 50),
 ('Design de Sobrancelhas', 'Pele', 35.00, 'Modelagem e design de sobrancelhas', 30),
 ('Design com Henna', 'Pele', 50.00, 'Design de sobrancelhas com aplicação de henna', 45),
 
--- CORPORAIS
 ('Massagem Relaxante', 'Corporais', 100.00, 'Massagem corporal relaxante', 60),
 ('Drenagem Linfática', 'Corporais', 100.00, 'Massagem corporal de drenagem linfática', 60),
 ('Massagem Modeladora', 'Corporais', 110.00, 'Massagem corporal modeladora', 60),
@@ -523,10 +469,6 @@ UPDATE procedimentos SET imagem = 'imagens/hidratacao-capilar.jpg' WHERE id_proc
 UPDATE procedimentos SET imagem = 'imagens/manicure.jpg' WHERE id_procedimento = 6;
 UPDATE procedimentos SET imagem = 'imagens/pedicure.jpg' WHERE id_procedimento = 7;
 UPDATE procedimentos SET imagem = 'imagens/limpeza-de-pele.jpg' WHERE id_procedimento = 11;
-
--- =============================================
--- 16. VINCULAR FUNCIONARIOS E PROCEDIMENTOS
--- =============================================
 
 INSERT INTO funcionario_procedimentos
 (id_funcionario, id_procedimento)
@@ -561,10 +503,6 @@ VALUES
 -- Gerente
 (4, 1);
 
--- =============================================
--- 17. DISPONIBILIDADE
--- =============================================
-
 INSERT INTO disponibilidade_funcionario
 (id_funcionario, dia_semana, hora_inicio, hora_fim)
 VALUES
@@ -586,20 +524,12 @@ VALUES
 (3, 4, '08:00:00', '16:00:00'),
 (3, 5, '08:00:00', '16:00:00');
 
--- =============================================
--- 18. BLOQUEIOS DA AGENDA
--- =============================================
-
 INSERT INTO bloqueios_agenda
 (id_funcionario, data, hora_inicio, hora_fim, motivo)
 VALUES
 (1, '2026-11-12', '12:00:00', '13:00:00', 'Horário de almoço'),
 (2, '2026-11-13', '14:00:00', '15:00:00', 'Compromisso pessoal'),
 (3, '2026-11-14', '08:00:00', '10:00:00', 'Reunião interna');
-
--- =============================================
--- 19. AGENDAMENTOS
--- =============================================
 
 INSERT INTO agendamentos
 (data, horario, duracao_minutos, id_funcionario, id_cliente, id_procedimento, status)
@@ -610,19 +540,11 @@ VALUES
 ('2026-11-17', '14:00:00', 90, 3, 4, 5, 'Concluído'),
 ('2026-11-17', '15:00:00', 50, 2, 5, 4, 'Cancelado');
 
--- =============================================
--- 20. FEEDBACK
--- =============================================
-
 INSERT INTO feedback
 (id_agendamento, nota, descricao)
 VALUES
 (4, 5, 'Excelente atendimento!'),
 (5, 4, 'Gostei bastante do serviço.');
-
--- =============================================
--- 21. VENDAS
--- =============================================
 
 INSERT INTO vendas
 (id_cliente, id_funcionario, total)
@@ -631,10 +553,6 @@ VALUES
 (2, 2, 52.40),
 (3, 3, 45.00),
 (4, 1, 65.80);
-
--- =============================================
--- 22. ITENS DAS VENDAS
--- =============================================
 
 INSERT INTO itens_venda
 (id_venda, id_produto, quantidade, preco_unitario)
@@ -646,10 +564,6 @@ VALUES
 (3, 4, 1, 45.00),
 (4, 5, 1, 29.90),
 (4, 1, 1, 35.90);
-
--- =============================================
--- 23. CONFERIR TABELAS
--- =============================================
 
 SELECT * FROM clientes;
 SELECT * FROM funcionarios;
@@ -663,9 +577,6 @@ SELECT * FROM feedback;
 SELECT * FROM vendas;
 SELECT * FROM itens_venda;
 
--- =============================================
--- 24. CONFERIR QUANTIDADE DE REGISTROS
--- =============================================
 
 SELECT 'clientes' AS tabela, COUNT(*) AS total FROM clientes
 UNION ALL

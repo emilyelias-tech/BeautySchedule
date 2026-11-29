@@ -63,12 +63,12 @@ try {
 
 if (!$cliente) {
     $cliente = [
-        'nome' => 'Ana Silva',
-        'email' => 'ana@gmail.com',
-        'telefone' => '11987654321',
+        'nome' => '',
+        'email' => '',
+        'telefone' => '',
         'cpf' => '',
         'data_nascimento' => '',
-        'pontos' => 680,
+        'pontos' => 0,
         'foto' => ''
     ];
 }
@@ -144,11 +144,11 @@ if (count($partesNome) > 1) {
         </section>
 
         <section class="nav-perfil">
-            <a href="app-cliente/configuracao-dados-pessoais.php"><span>Dados pessoais</span> <span>&gt;</span></a>
-            <a href="app-cliente/configuracao-enderecos.php"><span>Endereços</span> <span>&gt;</span></a>
-            <a href="app-cliente/configuracao-meus-cartoes.php"><span>Meus cartões</span> <span>&gt;</span></a>
+            <a href="/app/app-cliente/configuracao-dados-pessoais.php"><span>Dados pessoais</span> <span>&gt;</span></a>
+            <a href="/app/app-cliente/configuracao-enderecos.php"><span>Endereços</span> <span>&gt;</span></a>
+            <a href="/app/app-cliente/configuracao-meus-cartoes.php"><span>Meus cartões</span> <span>&gt;</span></a>
             <a href="#" class="ativo"><span>Configurações</span> <span>&gt;</span></a>
-            <a href="app-cliente/configuracao-historico.php"><span>Histórico de pontos</span> <span>&gt;</span></a>
+            <a href="/app/app-cliente/configuracao-historico.php"><span>Histórico de pontos</span> <span>&gt;</span></a>
         </section>
 
         <section class="club-card">
