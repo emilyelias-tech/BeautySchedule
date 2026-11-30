@@ -1,5 +1,5 @@
+
 <?php
-declare(strict_types=1);
 require_once __DIR__ . "/../init.php";
 
 try {
@@ -15,11 +15,13 @@ try {
     }
     
     $produtosFiltrados = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
 } catch (Exception $e) {
     $produtosFiltrados = [];
     $busca = '';
 }
 ?>
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -36,47 +38,90 @@ try {
 
         <h1 class="titulo">Nossos <span class="verde-claro">produtos</span><br>para a sua beleza.</h1>
 
-    <div class="fundo">
-        <form method="GET" action="produtos.php" class="barra-pesquisa-container">
-            <input type="text" name="busca" id="inputBusca" placeholder="Pesquisar produto..." value="<?php echo htmlspecialchars($busca ?? '', ENT_QUOTES, 'UTF-8'); ?>">
-            <button type="submit" class="btn-buscar">Buscar</button>
-            <?php if (!empty($busca)): ?>
-                <a href="produtos.php" class="btn-limpar">Limpar</a>
-            <?php endif; ?>
-        </form>
+        <div class="fundo">
 
-        <div class="lista-cards">
-            <?php if (count($produtosFiltrados) > 0): ?>
-                <?php foreach ($produtosFiltrados as $item): ?>
-                    <?php 
-                        $imagemProduto = !empty($item['imagem']) ? $item['imagem'] : 'https://placehold.co/300x180/d5ceb8/485136?text=Beauty+Schedule';
-                    ?>
-                    <div class="card">
-                        <a href="detalhes-produto.php?id=<?php echo (int)$item['id']; ?>" class="card-link">
-                            <img src="<?php echo htmlspecialchars($imagemProduto, ENT_QUOTES, 'UTF-8'); ?>" alt="<?php echo htmlspecialchars($item['nome'] ?? 'Produto', ENT_QUOTES, 'UTF-8'); ?>" class="card-imagem">
-                            <div class="faixa-verde"></div>
-                            <div class="card-info">
-                                <p class="nome-produto"><?php echo htmlspecialchars($item['nome'] ?? 'Sem nome', ENT_QUOTES, 'UTF-8'); ?></p>
-                                
-                                <div class="card-rodape">
-                                    <span class="preco">R$ <?php echo number_format((float)($item['preco'] ?? 0), 2, ',', '.'); ?></span>
-                                    <span class="botao-seta">➔</span>
+            <form method="GET" action="produtos.php" class="barra-pesquisa-container">
+
+                <input type="text" name="busca" id="inputBusca" placeholder="Pesquisar produto..." value="<?php echo htmlspecialchars($busca ?? '', ENT_QUOTES, 'UTF-8'); ?>">
+
+                <button type="submit" class="btn-buscar">Buscar</button>
+
+                <?php if (!empty($busca)): ?>
+                    <a href="produtos.php" class="btn-limpar">Limpar</a>
+                <?php endif; ?>
+
+            </form>
+
+            <div class="lista-cards">
+
+                <?php if (count($produtosFiltrados) > 0): ?>
+
+                    <?php foreach ($produtosFiltrados as $item): ?>
+
+                        <?php
+                            $arquivoImagem = basename(str_replace('\\', '/', $item['imagem'] ?? ''));
+
+                            $imagemProduto = !empty($arquivoImagem)
+                                ? '../imagens/produtos/' . $arquivoImagem
+                                : '../imagens/produtos/shampoo-profissional.jpg';
+                        ?>
+
+                        <div class="card">
+
+                            <a href="detalhes-produto.php?id=<?php echo (int)$item['id']; ?>" class="card-link">
+
+                                <img
+                                    src="<?php echo htmlspecialchars($imagemProduto, ENT_QUOTES, 'UTF-8'); ?>"
+                                    alt="<?php echo htmlspecialchars($item['nome'] ?? 'Produto', ENT_QUOTES, 'UTF-8'); ?>"
+                                    class="card-imagem"
+                                >
+
+                                <div class="faixa-verde"></div>
+
+                                <div class="card-info">
+
+                                    <p class="nome-produto">
+                                        <?php echo htmlspecialchars($item['nome'] ?? 'Sem nome', ENT_QUOTES, 'UTF-8'); ?>
+                                    </p>
+
+                                    <div class="card-rodape">
+
+                                        <span class="preco">
+                                            R$ <?php echo number_format((float)($item['preco'] ?? 0), 2, ',', '.'); ?>
+                                        </span>
+
+                                        <span class="botao-seta">➔</span>
+
+                                    </div>
+
                                 </div>
-                            </div>
-                        </a>
 
-                        <div class="adicionar">
-                            <a href="adicionar-carrinho.php?id=<?php echo (int)$item['id']; ?>">
-                                + Adicionar
                             </a>
+
+                            <div class="adicionar">
+
+                                <a href="adicionar-carrinho.php?id=<?php echo (int)$item['id']; ?>">
+                                    + Adicionar
+                                </a>
+
+                            </div>
+
                         </div>
-                    </div>
-                <?php endforeach; ?>
-            <?php else: ?>
-                <p class="sem-resultados">Nenhum produto encontrado para "<?php echo htmlspecialchars($busca, ENT_QUOTES, 'UTF-8'); ?>".</p>
-            <?php endif; ?>
+
+                    <?php endforeach; ?>
+
+                <?php else: ?>
+
+                    <p class="sem-resultados">
+                        Nenhum produto encontrado para "<?php echo htmlspecialchars($busca, ENT_QUOTES, 'UTF-8'); ?>".
+                    </p>
+
+                <?php endif; ?>
+
+            </div>
+
         </div>
-        </div>
+
     </main>
 
 </body>

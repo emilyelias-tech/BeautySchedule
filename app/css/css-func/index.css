@@ -1,15 +1,20 @@
-@font-face {
-    font-family: Angleton;
-    src: url("../fontes/TAN-Angleton-Regular.ttf");
-}
-
-html, body {
-    background-image: url("../imagens/fundo.png");
+body {
+    background-image: url("../../imagens/fundo.png");
+    background-position: center top;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    min-height: 100vh;
     width: 100%;
     overflow-x: hidden;
     margin: 0;
     padding: 0;
-    font-family: Angleton, sans-serif;
+    font-family: Angleton;
+}
+
+@font-face {
+    font-family: Angleton;
+    src: url("../../fontes/TAN-Angleton-Regular.ttf");
 }
 
 .navbar {
