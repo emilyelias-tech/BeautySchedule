@@ -337,4 +337,38 @@ html, body {
   font-size: 0.85rem;
   line-height: 1.4;
   color: #1E2118;
+<<<<<<< HEAD
 }
+=======
+}
+
+.status-pill {
+    display: inline-block;
+    background-color: #485136;
+    color: #FFFFFF;
+    padding: 7px 16px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-family: Arial, sans-serif;
+}
+
+.status-pill.cancelado {
+    background-color: #7D3C3C;
+    color: #FFFFFF;
+}
+
+.status-pill.confirmado {
+    background-color: #485136;
+    color: #FFFFFF;
+}
+
+.status-pill.concluido {
+    background-color: #5C6347;
+    color: #FFFFFF;
+}
+
+.status-pill.pendente {
+    background-color: #8C7A3E;
+    color: #FFFFFF;
+}
+>>>>>>> e458c7c (Atualiza arquivos)

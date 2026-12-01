@@ -7,7 +7,11 @@ require_once __DIR__ . "/../init.php";
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<<<<<<< HEAD
     <title>Agendamento Concluído - BeautySchedule</title>
+=======
+    <title>Formulario Enviado | BeautySchedule</title>
+>>>>>>> e458c7c (Atualiza arquivos)
     <link rel="stylesheet" href="../css/formulario-enviado.css">
 </head>
 <body>
@@ -18,7 +22,11 @@ require_once __DIR__ . "/../init.php";
         <div class="container container-confirmacao">
            
             <div class="card-header-fechar">
+<<<<<<< HEAD
                 <a href="app-cliente/index.php" class="btn-fechar" title="Fechar">x</a>
+=======
+                <a href="/app/app-cliente/index.php" class="btn-fechar" title="Fechar">x</a>
+>>>>>>> e458c7c (Atualiza arquivos)
             </div>
 
             <div class="confirmacao-conteudo">

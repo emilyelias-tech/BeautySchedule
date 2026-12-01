@@ -37,7 +37,11 @@ $horario = substr($concluido['horario'] ?? '09:00', 0, 5);
         <div class="container container-confirmacao">
            
             <div class="card-header-fechar">
+<<<<<<< HEAD
                 <a href="index.php" class="btn-fechar" title="Fechar">x</a>
+=======
+                <a href="/app/app-cliente/agendar-procedimento.php" class="btn-fechar" title="Fechar">x</a>
+>>>>>>> e458c7c (Atualiza arquivos)
             </div>
 
             <div class="confirmacao-conteudo">

@@ -2,7 +2,10 @@
 <?php
 require_once 'estado_app.php';
 
+<<<<<<< HEAD
 // Garante que as variáveis da sessão existam
+=======
+>>>>>>> e458c7c (Atualiza arquivos)
 if (!isset($_SESSION['pontos'])) {
     $_SESSION['pontos'] = 0;
 }
@@ -18,7 +21,10 @@ if (!isset($recompensas) || !is_array($recompensas)) {
 $mensagem_resgate = '';
 $erro_resgate = '';
 
+<<<<<<< HEAD
 // Verifica se o usuário solicitou um resgate
+=======
+>>>>>>> e458c7c (Atualiza arquivos)
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['resgatar_id'])) {
 
     $id_rec = filter_input(INPUT_POST, 'resgatar_id', FILTER_VALIDATE_INT);
@@ -31,13 +37,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['resgatar_id'])) {
 
         $recompensa_encontrada = false;
 
+<<<<<<< HEAD
         // Procura o benefício selecionado
+=======
+>>>>>>> e458c7c (Atualiza arquivos)
         foreach ($recompensas as $rec) {
 
             if ((int)$rec['id'] === $id_rec) {
 
                 $recompensa_encontrada = true;
 
+<<<<<<< HEAD
                 // Verifica se possui pontos suficientes
                 if ($_SESSION['pontos'] >= (int)$rec['custo']) {
 
@@ -45,14 +55,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['resgatar_id'])) {
                     $_SESSION['pontos'] -= (int)$rec['custo'];
 
                     // Registra a movimentação no histórico
+=======
+                if ($_SESSION['pontos'] >= (int)$rec['custo']) {
+
+                    $_SESSION['pontos'] -= (int)$rec['custo'];
+
+>>>>>>> e458c7c (Atualiza arquivos)
                     array_unshift($_SESSION['historico_pontos'], [
                         'data' => date('d/m/Y'),
                         'descricao' => 'Resgate: ' . $rec['titulo'],
                         'pontos' => '-' . (int)$rec['custo'],
                         'tipo' => 'resgate'
                     ]);
+<<<<<<< HEAD
 
                     // Redireciona após o resgate
+=======
+>>>>>>> e458c7c (Atualiza arquivos)
                     header('Location: historico.php?resgatado=1');
                     exit;
 
@@ -66,14 +85,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['resgatar_id'])) {
             }
         }
 
+<<<<<<< HEAD
         // Caso o benefício não exista
+=======
+>>>>>>> e458c7c (Atualiza arquivos)
         if (!$recompensa_encontrada) {
             $erro_resgate = 'Benefício não encontrado.';
         }
     }
 }
 
+<<<<<<< HEAD
 // Mensagem de sucesso
+=======
+>>>>>>> e458c7c (Atualiza arquivos)
 if (isset($_GET['resgatado']) && $_GET['resgatado'] == '1') {
     $mensagem_resgate = 'Benefício resgatado com sucesso! Seu saldo foi atualizado.';
 }
@@ -86,9 +111,15 @@ if (isset($_GET['resgatado']) && $_GET['resgatado'] == '1') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+<<<<<<< HEAD
     <link rel="stylesheet" href="historico.css">
 
     <title>Beauty Schedule - Histórico de Pontos</title>
+=======
+    <link rel="stylesheet" href="/app/css/configuracao-historico.css">
+
+    <title>Histórico de Pontos |BeautySchedule</title>
+>>>>>>> e458c7c (Atualiza arquivos)
 </head>
 
 <body class="<?= htmlspecialchars($attr_body_class ?? '') ?>">

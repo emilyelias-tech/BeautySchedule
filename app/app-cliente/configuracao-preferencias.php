@@ -1,7 +1,10 @@
 <?php
 session_start();
 
+<<<<<<< HEAD
 // 1. Inicializa dados pessoais na sessão
+=======
+>>>>>>> e458c7c (Atualiza arquivos)
 if (!isset($_SESSION['dados_pessoais'])) {
     $_SESSION['dados_pessoais'] = [
         'nome' => 'Emily Elias',
@@ -12,17 +15,26 @@ if (!isset($_SESSION['dados_pessoais'])) {
     ];
 }
 
+<<<<<<< HEAD
 // 2. Inicializa senha padrão
+=======
+>>>>>>> e458c7c (Atualiza arquivos)
 if (!isset($_SESSION['senha_usuario'])) {
     $_SESSION['senha_usuario'] = '123456';
 }
 
+<<<<<<< HEAD
 // 3. Inicializa pontos do Beauty Club
+=======
+>>>>>>> e458c7c (Atualiza arquivos)
 if (!isset($_SESSION['pontos'])) {
     $_SESSION['pontos'] = 680;
 }
 
+<<<<<<< HEAD
 // 4. Inicializa configurações
+=======
+>>>>>>> e458c7c (Atualiza arquivos)
 if (!isset($_SESSION['configuracoes'])) {
     $_SESSION['configuracoes'] = [
         'tema' => 'claro',
@@ -40,7 +52,10 @@ if (!isset($_SESSION['configuracoes'])) {
     ];
 }
 
+<<<<<<< HEAD
 // 5. Inicializa dispositivos conectados
+=======
+>>>>>>> e458c7c (Atualiza arquivos)
 if (!isset($_SESSION['dispositivos'])) {
     $_SESSION['dispositivos'] = [
         ['nome' => 'Windows • Chrome (Este dispositivo)', 'local' => 'São Caetano do Sul, SP', 'atual' => true],
@@ -48,7 +63,10 @@ if (!isset($_SESSION['dispositivos'])) {
     ];
 }
 
+<<<<<<< HEAD
 // Ação 1: Baixar meus dados completos
+=======
+>>>>>>> e458c7c (Atualiza arquivos)
 if (isset($_GET['baixar_dados'])) {
     $conteudo = "=== BEAUTY SCHEDULE - RELATÓRIO DE DADOS ===\n\n";
     $conteudo .= "Nome: " . $_SESSION['dados_pessoais']['nome'] . "\n";
@@ -66,21 +84,30 @@ if (isset($_GET['baixar_dados'])) {
     exit;
 }
 
+<<<<<<< HEAD
 // Ação 2: Excluir conta
+=======
+>>>>>>> e458c7c (Atualiza arquivos)
 if (isset($_GET['confirmar_excluir_conta'])) {
     session_destroy();
     header("Location: " . $_SERVER['PHP_SELF']);
     exit;
 }
 
+<<<<<<< HEAD
 // Ação 3: Trocar Tema (Claro / Escuro / Automático)
+=======
+>>>>>>> e458c7c (Atualiza arquivos)
 if (isset($_GET['set_tema']) && in_array($_GET['set_tema'], ['claro', 'escuro', 'automatico'])) {
     $_SESSION['configuracoes']['tema'] = $_GET['set_tema'];
     header("Location: " . $_SERVER['PHP_SELF']);
     exit;
 }
 
+<<<<<<< HEAD
 // Ação 4: Desconectar dispositivo remoto
+=======
+>>>>>>> e458c7c (Atualiza arquivos)
 if (isset($_GET['desconectar_disp'])) {
     $idx = (int)$_GET['desconectar_disp'];
     if (isset($_SESSION['dispositivos'][$idx]) && !$_SESSION['dispositivos'][$idx]['atual']) {
@@ -97,7 +124,10 @@ $mensagem_salvo = '';
 $erro_senha = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+<<<<<<< HEAD
     // Se enviou o formulário de alteração de senha
+=======
+>>>>>>> e458c7c (Atualiza arquivos)
     if (isset($_POST['salvar_nova_senha'])) {
         $atual = $_POST['senha_atual'] ?? '';
         $nova = $_POST['nova_senha'] ?? '';
@@ -118,7 +148,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             exit;
         }
     } 
+<<<<<<< HEAD
     // Se salvou as preferências gerais
+=======
+>>>>>>> e458c7c (Atualiza arquivos)
     else {
         $_SESSION['configuracoes']['texto_maior'] = isset($_POST['texto_maior']);
         $_SESSION['configuracoes']['alto_contraste'] = isset($_POST['alto_contraste']);
@@ -144,7 +177,10 @@ if (isset($_GET['salvo'])) {
     $mensagem_salvo = $_GET['salvo'] === 'senha' ? 'Senha alterada com sucesso!' : 'Preferências salvas com sucesso!';
 }
 
+<<<<<<< HEAD
 // Calcula iniciais e classes do tema
+=======
+>>>>>>> e458c7c (Atualiza arquivos)
 $nome_cartao = $_SESSION['dados_pessoais']['nome'];
 $email_cartao = $_SESSION['dados_pessoais']['email'];
 $partes_nome = array_values(array_filter(explode(' ', $nome_cartao)));
@@ -167,7 +203,11 @@ $attr_body_class = implode(' ', $classes_body);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="/app/css/configuracao-preferencias.css">
+<<<<<<< HEAD
     <title>Beauty Schedule - Configurações</title>
+=======
+    <title>Configurações | BeautySchedule</title>
+>>>>>>> e458c7c (Atualiza arquivos)
 </head>
 <body class="<?= htmlspecialchars($attr_body_class) ?>">
 

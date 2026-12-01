@@ -33,7 +33,11 @@ $usuarioLogado = isset($_SESSION['usuario_id']);
 
         <h4>Tratamentos para realçar sua beleza natural.</h4>
 
+<<<<<<< HEAD
         <a href="/app-cliente/agendar-procedimento.php" class="btn-agendar-home">
+=======
+        <a href="/app/app-cliente/agendar-procedimento.php" class="btn-agendar-home">
+>>>>>>> e458c7c (Atualiza arquivos)
             <button type="button">Agende seu horario →</button>
         </a>
 

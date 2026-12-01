@@ -21,7 +21,10 @@ $baseCliente = $isInCliente ? '.' : 'app-cliente';
         <a href="<?= $baseCliente ?>/agendar-procedimento.php">Agendar</a>
         <a href="<?= $baseCliente ?>/consulta.php">Consulta</a>
         <a href="<?= $baseCliente ?>/procedimentos.php">Procedimentos</a>
+<<<<<<< HEAD
         <a href="<?= $baseCliente ?>/meus-agendamentos.php">Agendamentos</a>
+=======
+>>>>>>> e458c7c (Atualiza arquivos)
     </nav>
 
     <div class="nav-actions">
@@ -36,4 +39,9 @@ $baseCliente = $isInCliente ? '.' : 'app-cliente';
 
     </div>
 
+<<<<<<< HEAD
 </div>
+=======
+</div>
+<?php require_once __DIR__ . "/chatbot.php"; ?>
+>>>>>>> e458c7c (Atualiza arquivos)

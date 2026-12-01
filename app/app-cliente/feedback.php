@@ -103,7 +103,11 @@ $descricaoAtual = $_POST['descricao'] ?? ($feedbackExistente['descricao'] ?? '')
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<<<<<<< HEAD
     <title>Avaliar Atendimento - BeautySchedule</title>
+=======
+    <title>Avaliar Atendimento | BeautySchedule</title>
+>>>>>>> e458c7c (Atualiza arquivos)
     <link rel="stylesheet" href="../css/feedback.css">
 </head>
 <body>
@@ -122,7 +126,11 @@ $descricaoAtual = $_POST['descricao'] ?? ($feedbackExistente['descricao'] ?? '')
                     </p>
                 </div>
 
+<<<<<<< HEAD
                 <a href="meus-agendamento.php" class="btn-fechar" title="Fechar">x</a>
+=======
+                <a href="/app/app-cliente/consulta.php" class="btn-fechar" title="Fechar">x</a>
+>>>>>>> e458c7c (Atualiza arquivos)
             </div>
 
             <?php if (!empty($mensagem)): ?>

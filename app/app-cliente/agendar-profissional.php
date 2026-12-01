@@ -68,7 +68,11 @@ if (isset($_POST['continuar'])) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<<<<<<< HEAD
     <title>Agendamentos - BeautySchedule</title>
+=======
+    <title>Agendar profissional | BeautySchedule</title>
+>>>>>>> e458c7c (Atualiza arquivos)
     <link rel="stylesheet" href="../css/agendar-profissional.css">
 </head>
 <body>
@@ -87,7 +91,11 @@ if (isset($_POST['continuar'])) {
                     <span class="subtitulo">Agendamento</span>
                 </div>
 
+<<<<<<< HEAD
                 <a href="index.php" class="btn-fechar" title="Fechar">x</a>
+=======
+                <a href="/app/app-cliente/agendar-procedimento.php" class="btn-fechar" title="Fechar">x</a>
+>>>>>>> e458c7c (Atualiza arquivos)
             </div>
 
             <h2>Com quem e quando?</h2>

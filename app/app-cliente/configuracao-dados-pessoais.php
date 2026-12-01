@@ -112,7 +112,11 @@ if (count($partes_nome) >= 2) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="../css/configuracao-dados-pessoais.css">
+<<<<<<< HEAD
     <title>Beauty Schedule - Dados Pessoais</title>
+=======
+    <title> Dados Pessoais | BeautySchedule</title>
+>>>>>>> e458c7c (Atualiza arquivos)
 </head>
 <body>
 
@@ -143,7 +147,11 @@ if (count($partes_nome) >= 2) {
         <section class="nav-perfil">
             <a href="configuracao-dados-pessoais.php" class="ativo"><span>Dados pessoais</span> <span>&gt;</span></a>
             <a href="configuracao-enderecos.php"><span>Endereços</span> <span>&gt;</span></a>
+<<<<<<< HEAD
             <a href="cartoes.php"><span>Meus cartões</span> <span>&gt;</span></a>
+=======
+            <a href="configuracao-meus-cartoes.php"><span>Meus cartões</span> <span>&gt;</span></a>
+>>>>>>> e458c7c (Atualiza arquivos)
             <a href="configuracao.php"><span>Configurações</span> <span>&gt;</span></a>
             <a href="historico.php"><span>Histórico de pontos</span> <span>&gt;</span></a>
         </section>

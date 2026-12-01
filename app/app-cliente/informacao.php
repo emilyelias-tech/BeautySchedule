@@ -98,10 +98,17 @@ if ($agendamento) {
                         <span class="subtitulo">Consulta</span>
                         <h2>Nenhum agendamento encontrado</h2>
                     </div>
+<<<<<<< HEAD
                     <a href="index.php" class="btn-fechar" title="Fechar">x</a>
                 </div>
                 <p class="texto-vazio-consulta">Você ainda não possui agendamentos registrados.</p>
                 <a href="app-cliente/agendar-procedimento.php" class="btn-salvar btn-link-agendar">Fazer agendamento</a>
+=======
+                    <a href="/app/app-cliente/consulta.php" class="btn-fechar" title="Fechar">x</a>
+                </div>
+                <p class="texto-vazio-consulta">Você ainda não possui agendamentos registrados.</p>
+                <a href="/app/app-cliente/agendar-procedimento.php" class="btn-salvar btn-link-agendar">Fazer agendamento</a>
+>>>>>>> e458c7c (Atualiza arquivos)
             <?php else: ?>
 
                 <div class="card-header">
@@ -110,11 +117,21 @@ if ($agendamento) {
                         <h2><?= htmlspecialchars($agendamento['nome_procedimento']) ?></h2>
                     </div>
 
+<<<<<<< HEAD
                     <a href="index.php" class="btn-fechar" title="Fechar">x</a>
                 </div>
 
                 <div class="status-wrapper status-wrapper-acoes">
                     <span class="badge-status"><?= htmlspecialchars($agendamento['status']) ?></span>
+=======
+                    <a href="/app/app-cliente/consulta.php" class="btn-fechar" title="Fechar">x</a>
+                </div>
+
+                <div class="status-wrapper status-wrapper-acoes">
+                    <span class="badge-status <?= strtolower($agendamento['status']) === 'cancelado' ? 'status-cancelado' : '' ?>">
+                        <?= htmlspecialchars($agendamento['status']) ?>
+                    </span>
+>>>>>>> e458c7c (Atualiza arquivos)
                     <a href="feedback.php?id=<?= (int)$agendamento['id_agendamento'] ?>" class="link-avaliar-topo">
                         Avaliar atendimento
                     </a>
@@ -190,6 +207,10 @@ if ($agendamento) {
                             id="observacao" 
                             class="textarea-observacao" 
                             placeholder="Ex: Tenho sensibilidade na pele, alergias ou alguma preferência para o atendimento"
+<<<<<<< HEAD
+=======
+                            required;
+>>>>>>> e458c7c (Atualiza arquivos)
                         ><?= htmlspecialchars($agendamento['observacao'] ?? '') ?></textarea>
                     </div>
 
@@ -202,9 +223,17 @@ if ($agendamento) {
                             Cancelar agendamento
                         </button>
 
+<<<<<<< HEAD
                         <button type="submit" name="salvar_observacao" class="btn-salvar">
                             Salvar observação
                         </button>
+=======
+                        <a href="/app/app-cliente/informacao-enviada.php">
+                            <button type="button" class="btn-salvar">
+                                Salvar observação
+                            </button>
+                        </a>
+>>>>>>> e458c7c (Atualiza arquivos)
                     </div>
                 </form>
 
@@ -226,10 +255,18 @@ if ($agendamento) {
                             <button type="button" class="btn-modal-manter" onclick="fecharModalCancelar()">
                                 Manter reserva
                             </button>
+<<<<<<< HEAD
 
                             <button type="submit" name="cancelar_agendamento" class="btn-modal-confirmar-delete">
                                 Sim, cancelar
                             </button>
+=======
+                        <a href="/app/app-cliente/consulta.php">
+                            <button type="submit" name="cancelar_agendamento" class="btn-modal-confirmar-delete">
+                                Sim, cancelar
+                            </button>
+                        </a>    
+>>>>>>> e458c7c (Atualiza arquivos)
                         </form>
                     </div>
                 </div>

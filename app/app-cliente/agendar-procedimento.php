@@ -63,7 +63,11 @@ if (isset($_POST['cadastrar'])) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+<<<<<<< HEAD
     <title>Agendamentos - BeautySchedule</title>
+=======
+    <title>Agendar procedimento | BeautySchedule</title>
+>>>>>>> e458c7c (Atualiza arquivos)
 
     <link rel="stylesheet" href="../css/agendar-procedimento.css">
 
@@ -94,8 +98,11 @@ if (isset($_POST['cadastrar'])) {
 
                 </div>
 
+<<<<<<< HEAD
                 <a href="index.php" class="btn-fechar" title="Fechar">x</a>
 
+=======
+>>>>>>> e458c7c (Atualiza arquivos)
             </div>
 
             <h2>Escolha seu cuidado</h2>

@@ -2,6 +2,7 @@
 <?php
 require_once __DIR__ . "/../init.php";
 
+<<<<<<< HEAD
 try {
     $pdo = database();
     
@@ -22,6 +23,51 @@ try {
 }
 ?>
 
+=======
+$busca = isset($_GET['busca']) ? trim($_GET['busca']) : '';
+$produtosFiltrados = [];
+
+try {
+    $pdo = database();
+
+    if ($busca !== '') {
+
+        $stmt = $pdo->prepare("
+            SELECT *
+            FROM produtos
+            WHERE nome LIKE :nome
+               OR materiais LIKE :materiais
+            ORDER BY id DESC
+        ");
+
+        $termo = '%' . $busca . '%';
+
+        $stmt->execute([
+            'nome' => $termo,
+            'materiais' => $termo
+        ]);
+
+    } else {
+
+        $stmt = $pdo->query("
+            SELECT *
+            FROM produtos
+            ORDER BY id DESC
+        ");
+
+    }
+
+    $produtosFiltrados = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+} catch (PDOException $e) {
+
+    die("Erro na pesquisa de produtos: " . $e->getMessage());
+
+}
+?>
+
+
+>>>>>>> e458c7c (Atualiza arquivos)
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>

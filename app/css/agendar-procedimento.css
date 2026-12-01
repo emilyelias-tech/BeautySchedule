@@ -159,6 +159,7 @@ main {
     background-color: #485136;
 }
 
+<<<<<<< HEAD
 .btn-fechar {
     width: 38px;
     height: 38px;
@@ -175,6 +176,8 @@ main {
     border-radius: 30px;
 }
 
+=======
+>>>>>>> e458c7c (Atualiza arquivos)
 form {
     display: flex;
     flex-direction: column;

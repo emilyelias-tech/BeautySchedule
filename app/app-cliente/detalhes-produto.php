@@ -17,7 +17,10 @@ if (!$produto) {
     exit;
 }
 
+<<<<<<< HEAD
 // Caminho correto da imagem do produto
+=======
+>>>>>>> e458c7c (Atualiza arquivos)
 $arquivoImagem = basename(str_replace('\\', '/', $produto['imagem'] ?? ''));
 
 $imagemProduto = !empty($arquivoImagem)
@@ -34,7 +37,11 @@ $imagemProduto = !empty($arquivoImagem)
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title><?php echo htmlspecialchars($produto['nome']); ?> - Beauty Schedule</title>
+<<<<<<< HEAD
 
+=======
+    <title>Detalhes do Produto | BeautySchedule</title>
+>>>>>>> e458c7c (Atualiza arquivos)
     <link rel="stylesheet" href="../css/produtos.css">
     <link rel="stylesheet" href="../css/detalhes-produtos.css">
 </head>

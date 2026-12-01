@@ -1,7 +1,10 @@
 <?php
 session_start();
 
+<<<<<<< HEAD
 // Garante que os dados pessoais existam na sessão
+=======
+>>>>>>> e458c7c (Atualiza arquivos)
 if (!isset($_SESSION['dados_pessoais'])) {
     $_SESSION['dados_pessoais'] = [
         'nome' => 'Emily Elias',
@@ -16,7 +19,10 @@ if (!isset($_SESSION['pontos'])) {
     $_SESSION['pontos'] = 680;
 }
 
+<<<<<<< HEAD
 // Puxa nome, e-mail e calcula as iniciais do avatar a partir da sessão
+=======
+>>>>>>> e458c7c (Atualiza arquivos)
 $nome_cartao = $_SESSION['dados_pessoais']['nome'];
 $email_cartao = $_SESSION['dados_pessoais']['email'];
 $partes_nome = array_values(array_filter(explode(' ', $nome_cartao)));
@@ -31,7 +37,10 @@ if (count($partes_nome) >= 2) {
     $iniciais = 'BS';
 }
 
+<<<<<<< HEAD
 // Inicializa com o cartão padrão caso ainda não exista na sessão
+=======
+>>>>>>> e458c7c (Atualiza arquivos)
 if (!isset($_SESSION['cartoes'])) {
     $_SESSION['cartoes'] = [
         [
@@ -44,7 +53,10 @@ if (!isset($_SESSION['cartoes'])) {
     ];
 }
 
+<<<<<<< HEAD
 // Apaga o cartão somente após clicar em "Excluir" no modal
+=======
+>>>>>>> e458c7c (Atualiza arquivos)
 if (isset($_GET['confirmar_apagar'])) {
     $indice = (int)$_GET['confirmar_apagar'];
     if (isset($_SESSION['cartoes'][$indice])) {
@@ -55,6 +67,7 @@ if (isset($_GET['confirmar_apagar'])) {
     exit;
 }
 
+<<<<<<< HEAD
 // Verifica se clicou na lixeira (?apagar=indice) para abrir o modal centralizado
 $indice_confirmar_exclusao = isset($_GET['apagar']) ? (int)$_GET['apagar'] : null;
 
@@ -63,6 +76,13 @@ $mostrar_formulario = isset($_GET['adicionar']);
 $erro_cartao = '';
 
 // Processa o cadastro de novo cartão
+=======
+$indice_confirmar_exclusao = isset($_GET['apagar']) ? (int)$_GET['apagar'] : null;
+
+$mostrar_formulario = isset($_GET['adicionar']);
+$erro_cartao = '';
+
+>>>>>>> e458c7c (Atualiza arquivos)
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $numero_cartao = preg_replace('/[^0-9]/', '', $_POST['numero_cartao'] ?? '');
     $titular = trim($_POST['titular'] ?? '');

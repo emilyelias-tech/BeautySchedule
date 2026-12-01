@@ -9,7 +9,11 @@ $pontosGanhos = 20;
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<<<<<<< HEAD
     <title>Avaliação Enviada - BeautySchedule</title>
+=======
+    <title>Avaliação Enviada | BeautySchedule</title>
+>>>>>>> e458c7c (Atualiza arquivos)
     <link rel="stylesheet" href="../css/feedback.css">
 </head>
 <body>

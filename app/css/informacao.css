@@ -279,8 +279,18 @@ main {
     color: #2B2B2B;
 }
 
+<<<<<<< HEAD
 .textarea-observacao {
     width: 100%;
+=======
+textarea {
+    resize: none !important;
+    overflow: auto;
+}
+
+.textarea-observacao {
+    width: 94%;
+>>>>>>> e458c7c (Atualiza arquivos)
     min-height: 92px;
     background-color: #D5CEB8;
     border: 1px solid rgba(72, 81, 54, 0.25);
@@ -877,4 +887,12 @@ main {
 
 .btn-modal-confirmar-delete:hover {
     background-color: #6E2520;
+<<<<<<< HEAD
+=======
+}
+
+.badge-status.status-cancelado {
+    background-color: #7D3C3C;
+    color: #FFFFFF;
+>>>>>>> e458c7c (Atualiza arquivos)
 }

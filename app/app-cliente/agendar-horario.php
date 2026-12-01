@@ -88,7 +88,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['confirmar'])) {
                     <span class="subtitulo">Agendamento</span>
                 </div>
 
+<<<<<<< HEAD
                 <a href="index.php" class="btn-fechar" title="Fechar">x</a>
+=======
+                <a href="/app/app-cliente/agendar-procedimento.php" class="btn-fechar" title="Fechar">x</a>
+>>>>>>> e458c7c (Atualiza arquivos)
             </div>
 
             <h2>Revise seu agendamento</h2>

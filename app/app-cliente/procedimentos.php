@@ -2,6 +2,7 @@
 <?php
 require_once __DIR__ . "/../init.php";
 
+<<<<<<< HEAD
 try {
     $pdo = database();
 
@@ -12,16 +13,60 @@ try {
         $stmt->execute(['busca' => '%' . $busca . '%']);
     } else {
         $stmt = $pdo->query("SELECT DISTINCT * FROM procedimentos ORDER BY id_procedimento DESC");
+=======
+$busca = isset($_GET['busca']) ? trim($_GET['busca']) : '';
+$procedimentosFiltrados = [];
+
+try {
+    $pdo = database();
+
+    if ($busca !== '') {
+
+        $stmt = $pdo->prepare("
+            SELECT *
+            FROM procedimentos
+            WHERE nome LIKE :nome
+            OR categoria LIKE :categoria
+            ORDER BY id_procedimento DESC
+        ");
+
+        $termo = '%' . $busca . '%';
+
+        $stmt->execute([
+            'nome' => $termo,
+            'categoria' => $termo
+        ]);
+
+    } else {
+
+        $stmt = $pdo->query("
+            SELECT *
+            FROM procedimentos
+            ORDER BY id_procedimento DESC
+        ");
+
+>>>>>>> e458c7c (Atualiza arquivos)
     }
 
     $procedimentosFiltrados = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
+<<<<<<< HEAD
 } catch (Exception $e) {
     $procedimentosFiltrados = [];
     $busca = '';
 }
 ?>
 
+=======
+} catch (PDOException $e) {
+
+    die("Erro ao pesquisar procedimentos: " . $e->getMessage());
+
+}
+?>
+
+
+>>>>>>> e458c7c (Atualiza arquivos)
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
