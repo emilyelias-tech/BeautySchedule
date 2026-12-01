@@ -1,7 +1,4 @@
-
-DROP DATABASE IF EXISTS BeautySchedule;
-
-CREATE DATABASE BeautySchedule;
+CREATE DATABASE BeautySchedule CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE BeautySchedule;
 
 CREATE TABLE clientes (
@@ -463,12 +460,42 @@ VALUES
 ('Esfoliação Corporal', 'Corporais', 80.00, 'Esfoliação para cuidado da pele do corpo', 50),
 ('Hidratação Corporal', 'Corporais', 70.00, 'Hidratação da pele do corpo', 45);
 
-UPDATE procedimentos SET imagem = 'imagens/corte-de-cabelo.jpg' WHERE id_procedimento = 1;
-UPDATE procedimentos SET imagem = 'imagens/escova.jpg' WHERE id_procedimento = 2;
-UPDATE procedimentos SET imagem = 'imagens/hidratacao-capilar.jpg' WHERE id_procedimento = 3;
-UPDATE procedimentos SET imagem = 'imagens/manicure.jpg' WHERE id_procedimento = 6;
-UPDATE procedimentos SET imagem = 'imagens/pedicure.jpg' WHERE id_procedimento = 7;
-UPDATE procedimentos SET imagem = 'imagens/limpeza-de-pele.jpg' WHERE id_procedimento = 11;
+-- Caminhos das imagens (relativos à pasta app)
+SET SQL_SAFE_UPDATES = 0;
+
+UPDATE produtos SET imagem = 'imagens/produtos/shampoo-profissional.jpg' WHERE nome = 'Shampoo Profissional';
+UPDATE produtos SET imagem = 'imagens/produtos/condicionador.jpg' WHERE nome = 'Condicionador';
+UPDATE produtos SET imagem = 'imagens/produtos/esmalte-vermelho.jpg' WHERE nome = 'Esmalte Vermelho';
+UPDATE produtos SET imagem = 'imagens/produtos/creme-hidratante.jpg' WHERE nome = 'Creme Hidratante';
+UPDATE produtos SET imagem = 'imagens/produtos/oleo-capilar.jpg' WHERE nome = 'Óleo Capilar';
+UPDATE produtos SET imagem = 'imagens/produtos/gel-limpeza-facial.jpg' WHERE nome = 'Gel de Limpeza Facial';
+UPDATE produtos SET imagem = 'imagens/produtos/protetor-solar-fps50.jpg' WHERE nome = 'Protetor Solar FPS 50';
+UPDATE produtos SET imagem = 'imagens/produtos/serum-vitamina-c.jpg' WHERE nome = 'Sérum de Vitamina C';
+UPDATE produtos SET imagem = 'imagens/produtos/mascara-capilar-hidratante.jpg' WHERE nome = 'Máscara Capilar Hidratante';
+UPDATE produtos SET imagem = 'imagens/produtos/base-liquida-matte.jpg' WHERE nome = 'Base Líquida Matte';
+UPDATE procedimentos SET imagem = 'imagens/procedimentos/corte-de-cabelo.jpg' WHERE nome = 'Corte de Cabelo';
+UPDATE procedimentos SET imagem = 'imagens/procedimentos/escova.jpg' WHERE nome = 'Escova';
+UPDATE procedimentos SET imagem = 'imagens/procedimentos/hidratacao-capilar.jpg' WHERE nome = 'Hidratação Capilar';
+UPDATE procedimentos SET imagem = 'imagens/procedimentos/coloracao.jpg' WHERE nome = 'Coloração';
+UPDATE procedimentos SET imagem = 'imagens/procedimentos/reconstrucao-capilar.jpg' WHERE nome = 'Reconstrução Capilar';
+UPDATE procedimentos SET imagem = 'imagens/procedimentos/manicure.jpg' WHERE nome = 'Manicure';
+UPDATE procedimentos SET imagem = 'imagens/procedimentos/pedicure.jpg' WHERE nome = 'Pedicure';
+UPDATE procedimentos SET imagem = 'imagens/procedimentos/esmaltacao-em-gel.jpg' WHERE nome = 'Esmaltação em Gel';
+UPDATE procedimentos SET imagem = 'imagens/procedimentos/alongamento-de-unhas.jpg' WHERE nome = 'Alongamento de Unhas';
+UPDATE procedimentos SET imagem = 'imagens/procedimentos/spa-dos-pes.jpg' WHERE nome = 'Spa dos Pés';
+UPDATE procedimentos SET imagem = 'imagens/procedimentos/limpeza-de-pele.jpg' WHERE nome = 'Limpeza de Pele';
+UPDATE procedimentos SET imagem = 'imagens/procedimentos/peeling-facial.jpg' WHERE nome = 'Peeling Facial';
+UPDATE procedimentos SET imagem = 'imagens/procedimentos/hidratacao-facial.jpg' WHERE nome = 'Hidratação Facial';
+UPDATE procedimentos SET imagem = 'imagens/procedimentos/design-sobrancelhas.jpg' WHERE nome = 'Design de Sobrancelhas';
+UPDATE procedimentos SET imagem = 'imagens/procedimentos/design-com-henna.jpg' WHERE nome = 'Design com Henna';
+UPDATE procedimentos SET imagem = 'imagens/procedimentos/massagem-relaxante.jpg' WHERE nome = 'Massagem Relaxante';
+UPDATE procedimentos SET imagem = 'imagens/procedimentos/drenagem-linfatica.jpg' WHERE nome = 'Drenagem Linfática';
+UPDATE procedimentos SET imagem = 'imagens/procedimentos/massagem-modeladora.jpg' WHERE nome = 'Massagem Modeladora';
+UPDATE procedimentos SET imagem = 'imagens/procedimentos/esfoliacao-corporal.jpg' WHERE nome = 'Esfoliação Corporal';
+UPDATE procedimentos SET imagem = 'imagens/procedimentos/hidratacao-corporal.jpg' WHERE nome = 'Hidratação Corporal';
+
+SET SQL_SAFE_UPDATES = 1;
+
 
 INSERT INTO funcionario_procedimentos
 (id_funcionario, id_procedimento)
